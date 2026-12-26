@@ -1,0 +1,9 @@
+# Normalise line endings to LF in the repository on all platforms.
+* text=auto eol=lf
+
+# Treat these as binary — never mangle line endings.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.bmp binary
+*.webp binary
