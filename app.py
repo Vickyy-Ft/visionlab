@@ -445,22 +445,28 @@ def tab_overview(img_bgr: np.ndarray) -> None:
     c3.metric("Channels", img_bgr.shape[2] if img_bgr.ndim == 3 else 1)
 
     with st.expander("Colour channel histograms"):
-        import io as _io
-        # Build a simple histogram using OpenCV and render via PIL
-        fig_data = {}
+        import pandas as _pd
+
         colors = {"Blue": 0, "Green": 1, "Red": 2}
+        fig_data = {}
         for name, ch in colors.items():
             hist = cv2.calcHist([img_bgr], [ch], None, [256], [0, 256]).flatten()
             fig_data[name] = hist
-        # Render as a stacked bar using st.bar_chart (expects a dict/DataFrame)
-        import numpy as _np
-        chart_arr = _np.column_stack([fig_data["Blue"], fig_data["Green"], fig_data["Red"]])
-        # Downsample to 64 bins for a cleaner chart
+
+        # Downsample 256 bins → 64 for a cleaner chart by summing groups of 4.
+        chart_arr = np.column_stack([fig_data["Blue"], fig_data["Green"], fig_data["Red"]])
         chart_arr = chart_arr.reshape(64, 4, 3).sum(axis=1)
-        st.bar_chart(
+
+        # Build a DataFrame with an explicit integer RangeIndex (pixel intensity
+        # 0–255 mapped to 64 bins, step 4).  A DataFrame with a numeric index
+        # gives st.bar_chart a continuous quantitative X axis, which avoids the
+        # Vega-Lite "scale bindings only supported for continuous domains" warning
+        # that occurs when a plain dict (categorical keys) is passed instead.
+        df = _pd.DataFrame(
             {"Blue": chart_arr[:, 0], "Green": chart_arr[:, 1], "Red": chart_arr[:, 2]},
-            use_container_width=True,
+            index=range(0, 256, 4),  # bin centres: 0, 4, 8, … 252
         )
+        st.bar_chart(df, use_container_width=True)
 
 
 def tab_background_removal(img_bgr: np.ndarray) -> None:
