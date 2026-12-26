@@ -16,9 +16,11 @@ RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
 FROM python:3.11-slim
 
 # OpenCV headless requires these shared libraries at runtime.
+# Note: libgl1-mesa-glx was split/renamed in Debian Trixie (python:3.11-slim
+# base); libgl1 is the correct vendor-neutral replacement.
 RUN apt-get update && apt-get install -y --no-install-recommends \
         libglib2.0-0 \
-        libgl1-mesa-glx \
+        libgl1 \
         libsm6 \
         libxext6 \
         libxrender1 \
