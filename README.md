@@ -381,38 +381,6 @@ Let:
 
 *Note: These are simplified estimates. Actual performance depends on implementation details, image dimensions, kernel sizes, and hardware.*
 
----
-
-## 📸 Screenshots
-
-Add application screenshots to the `screenshots/` directory.
-
-### Application Overview
-
-![VisionLab Overview](screenshots/upload_overview.png)
-
-### Background Removal
-
-![Background Removal](screenshots/background_removal.png)
-
-### Image Denoising
-
-![Image Denoising](screenshots/denoising_bilateral.png)
-
-### Image Enhancement
-
-![Image Enhancement](screenshots/enhancement_clahe.png)
-
-### Edge Detection
-
-![Edge Detection](screenshots/edges_canny.png)
-
-### Image Segmentation
-
-![Image Segmentation](screenshots/segmentation_otsu.png)
-
----
-
 ## 🔮 Future Enhancements
 
 Potential improvements for future versions:
